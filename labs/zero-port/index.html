@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#081015" />
+    <title>零号港 · PORT ZERO</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1116'/%3E%3Cpath d='m16 3 6 22h-3L16 14l-3 11h-3zM6 27h20v2H6z' fill='%2378ff97'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-DyKFhxCR.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-j4iWlfvi.css">
+  </head>
+  <body>
+    <main class="observatory">
+      <section id="scene-screen" aria-label="集装箱货轮夜航场景">
+        <div id="poster" aria-hidden="true"></div>
+        <canvas id="world-canvas" aria-label="暴雨中行驶的集装箱货轮"></canvas>
+        <canvas id="light-canvas" aria-hidden="true" hidden></canvas>
+        <div class="scene-shading" aria-hidden="true"></div>
+
+        <header class="identity">
+          <svg class="brand-mark" viewBox="0 0 32 38" fill="none" aria-hidden="true">
+            <path d="M16 2 4 26l12-6 12 6L16 2Z" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M16 7v12L8 23l8-16Z" fill="currentColor"/>
+            <path d="m4 30 12-5 12 5M7 34l9-3.8 9 3.8" stroke="currentColor" stroke-width="1.4"/>
+          </svg>
+          <div><h1>零号港</h1><span lang="en">PORT ZERO</span></div>
+        </header>
+        <div class="compass" role="group" aria-label="镜头视向">
+          <div class="compass-rule" aria-hidden="true"><div id="compass-ticks"></div></div>
+          <div class="compass-reading"><i aria-hidden="true"></i><span id="bearing-value">—</span></div>
+        </div>
+
+        <div class="top-actions">
+          <button id="btn-home" class="hud-key" type="button" title="返回远景" aria-label="返回远景" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.7 6.2H4.5V2.5M4.8 6.1A8 8 0 1 1 4 14"/></svg>
+          </button>
+          <button id="btn-sound" class="hud-key" type="button" aria-label="开启声音" aria-pressed="false" title="切换声音">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6.8 8.5H3.5v7h3.3L11 19z" /><path class="sound-off" d="m16 9 5 6m0-6-5 6"/><path class="sound-on" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
+          </button>
+          <button id="btn-fullscreen" class="hud-key" type="button" aria-label="切换全屏" title="切换全屏">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15" /></svg>
+          </button>
+        </div>
+        <div id="scene-status" role="status" aria-live="polite">正在接入海面视图…</div>
+
+        <section class="telemetry" aria-label="货轮航行状态">
+          <div class="state-line"><i aria-hidden="true"></i><span id="engine-state">主机运行</span><span class="state-separator" aria-hidden="true">/</span><span id="view-name" aria-live="polite">远海</span></div>
+          <div class="instrument-row">
+            <div class="speed-block"><div class="instrument-label">航速 <span lang="en">SOG</span></div><div class="speed-number"><strong id="speed-value">14.0</strong><abbr title="节">KN</abbr></div></div>
+            <div class="distance-block"><div class="instrument-label">航程 <span lang="en">LOG</span></div><div class="distance-number"><span id="distance-value">0.00</span><abbr title="海里">NM</abbr></div></div>
+          </div>
+          <svg id="speed-arc" viewBox="0 0 140 106" aria-hidden="true"></svg>
+        </section>
+
+        <div class="interaction-hud">
+          <button id="ship-interact" class="hud-command interact-hint" type="button" aria-label="货轮，接入船载终端" aria-haspopup="dialog" aria-controls="terminal-panel" aria-expanded="false" disabled>
+            <span>接入终端</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="terminal-panel" role="dialog" aria-labelledby="terminal-heading" aria-description="船载 Docker 模拟终端" tabindex="-1" hidden>
+        <div class="terminal-bar">
+          <svg class="terminal-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3" stroke="currentColor"/><path d="m6 9 3 3-3 3m6 0h4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h2 id="terminal-heading">deck@port-zero <span>—</span> ~</h2>
+          <div class="window-actions">
+            <button id="btn-maximize" type="button" aria-pressed="false" aria-label="放大终端" title="放大终端"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="maximize-icon" d="M4 8V4h4m4 0h4v4m0 4v4h-4m-4 0H4v-4"/><path class="restore-icon" d="M7 3h10v10H7zM4 7H3v10h10v-1"/></svg></button>
+            <button id="btn-terminal" type="button" aria-label="关闭船载终端" title="关闭终端 (Esc)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+          </div>
+        </div>
+        <div class="shell-body" data-shell-scroll>
+          <div id="terminal-output" role="log" aria-live="polite" aria-relevant="additions" aria-label="命令记录"></div>
+          <form id="terminal-form" autocomplete="off">
+            <label for="command-input"><span class="shell-prompt" aria-hidden="true"><span class="prompt-user">deck</span>@<span class="prompt-host">port-zero</span>:<span class="prompt-path">~</span><span class="prompt-sign">$</span></span><span class="sr-only">输入 Docker 命令，Tab 补全，回车执行，docker --help 查看帮助</span></label>
+            <div class="entry-field">
+              <span id="completion-ghost" aria-hidden="true" hidden></span>
+              <textarea id="command-input" name="command" rows="1" wrap="soft" aria-autocomplete="both" aria-controls="command-options" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="none" enterkeyhint="send"></textarea>
+            </div>
+          </form>
+          <div id="command-options" role="group" aria-label="命令补全候选" hidden></div>
+        </div>
+        <div class="touch-keys"><button type="button" id="btn-complete" aria-label="Tab 补全当前词">Tab ⇥</button></div>
+      </section>
+    </main>
+  </body>
+</html>
