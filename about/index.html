@@ -9,8 +9,8 @@
     <title>关于我</title>
     <meta name="description" content="我是 TK，星河号的船长。在暴雨中点船登上驾驶台，通过船载终端了解我的研究方向、兴趣和联系方式。" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1116'/%3E%3Cpath d='m16 3 6 22h-3L16 14l-3 11h-3zM6 27h20v2H6z' fill='%2378ff97'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-gFEVKHFM.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-34wMUFZT.css">
+    <script type="module" crossorigin src="./assets/index-DDrVfqVx.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ClIxBDA_.css">
   </head>
   <body>
     <main class="observatory">
@@ -77,29 +77,49 @@
         </aside>
       </section>
 
-      <section id="terminal-panel" role="dialog" aria-labelledby="terminal-heading" aria-description="查看 TK 的船长档案或模拟 Docker 操作" tabindex="-1" hidden>
+      <button type="button" id="terminal-dock" lang="en" aria-label="Restore Terminal" aria-controls="terminal-panel" aria-haspopup="dialog" hidden>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 5 5 5-5 5m7 0h7"/></svg>
+        Terminal
+      </button>
+      <section id="terminal-panel" lang="en" role="dialog" aria-labelledby="terminal-heading" aria-description="Run a command to meet the captain, explore the blog or steer Xinghe." tabindex="-1" hidden>
         <div class="terminal-bar">
-          <div class="terminal-tab">
-            <h2 id="terminal-heading">星河号·终端</h2>
-          </div>
+          <h2 id="terminal-heading"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 5 5 5-5 5m7 0h7"/></svg>Terminal</h2>
+          <div class="touch-keys"><button type="button" id="btn-complete" aria-label="Complete current word">Tab ⇥</button></div>
           <div class="window-actions">
-            <button id="btn-maximize" type="button" aria-pressed="false" aria-label="放大终端" title="放大终端"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="maximize-icon" d="M4 8V4h4m4 0h4v4m0 4v4h-4m-4 0H4v-4"/><path class="restore-icon" d="M7 3h10v10H7zM4 7H3v10h10v-1"/></svg></button>
-            <button id="btn-terminal" type="button" aria-label="关闭船载终端" title="关闭终端 (Esc)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+            <button id="btn-minimize" type="button" aria-label="Minimize Terminal" title="Minimize">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 12h12"/></svg>
+            </button>
+            <button id="btn-maximize" type="button" aria-pressed="false" aria-label="Maximize Terminal" title="Maximize">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <rect class="maximize-icon" x="4" y="4" width="12" height="12" rx="2"/>
+                <path class="restore-icon" d="M7 5V3h10v10h-2M3 7h10v10H3z"/>
+              </svg>
+            </button>
+            <button id="btn-terminal" type="button" aria-label="Close Terminal" title="Close (Esc)">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
+            </button>
           </div>
         </div>
+        <span id="glass-reflection" aria-hidden="true"></span>
         <div class="phosphor-glass">
           <div class="shell-body" data-shell-scroll>
-            <div id="terminal-output" role="log" aria-live="polite" aria-relevant="additions" aria-label="命令记录"></div>
+            <div id="terminal-output" role="log" aria-live="polite" aria-relevant="additions" aria-label="Terminal output"></div>
             <form id="terminal-form" autocomplete="off">
-              <label for="command-input"><span class="shell-prompt" aria-hidden="true"><span class="prompt-segments"><span class="prompt-account">tk@port-zero</span><span class="prompt-path">~</span></span><span class="prompt-sign">❯</span></span><span class="sr-only">输入命令，Tab 补全，回车执行。输入 help 查看船长档案与 Docker 命令的用法。</span></label>
+              <label for="command-input">
+                <span class="shell-prompt" aria-hidden="true">
+                  <span class="prompt-segments"><span class="prompt-account">tk<span>@</span>port-zero</span> <span class="prompt-path">~</span></span>
+                  <span class="prompt-sign">❯</span>
+                </span>
+                <span class="sr-only">Type a command. Tab completes, Enter runs. Type help or choose a shortcut below.</span>
+              </label>
               <div class="entry-field">
                 <span id="completion-ghost" aria-hidden="true" hidden></span>
                 <textarea id="command-input" name="command" rows="1" wrap="soft" placeholder=" " aria-autocomplete="both" aria-controls="command-options" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="none" enterkeyhint="send"></textarea>
               </div>
             </form>
-            <div id="command-options" role="group" aria-label="命令补全候选" hidden></div>
+            <div id="command-options" role="group" aria-label="Completions" hidden></div>
           </div>
-          <div class="touch-keys"><button type="button" id="btn-complete" aria-label="Tab 补全当前词">Tab ⇥</button></div>
+          <div id="quick-commands" class="shell-shortcuts" role="group" aria-label="Quick commands"></div>
         </div>
       </section>
     </main>
