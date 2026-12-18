@@ -7,10 +7,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="theme-color" content="#081015" />
     <title>关于我</title>
-    <meta name="description" content="我是 TK，星河号的船长。在暴雨中点船登上驾驶台，通过船载终端了解我的研究方向、兴趣和联系方式。" />
+    <meta name="description" content="我是 TK，星河号的船长。跟随珠海的昼夜与天气出海，点船登上驾驶台，通过船载终端了解我的研究方向、兴趣和联系方式。" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1116'/%3E%3Cpath d='m16 3 6 22h-3L16 14l-3 11h-3zM6 27h20v2H6z' fill='%2378ff97'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-CBi_40YT.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Cv4ucQr1.css">
+    <script type="module" crossorigin src="./assets/index-DUDljwwm.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-kCUmDn9e.css">
   </head>
   <body class="booting">
     <section id="boot" aria-label="Xinghe OS" lang="en">
@@ -26,7 +26,7 @@
     <main class="observatory" inert>
       <section id="scene-screen" aria-label="星河号海上航行场景">
         <div id="poster" aria-hidden="true"></div>
-        <canvas id="world-canvas" tabindex="0" aria-label="暴雨中行驶的集装箱货轮" aria-description="向上拖降低镜头，可穿过海面。向下拖升高镜头，左右拖绕船，滚轮缩放。键盘方向键也可移动镜头。点船或用 Tab 选中货轮后按回车打开终端。"></canvas>
+        <canvas id="world-canvas" tabindex="0" aria-label="海上行驶的集装箱货轮" aria-description="向上拖降低镜头，可穿过海面。向下拖升高镜头，左右拖绕船，滚轮缩放。键盘方向键也可移动镜头。点船或用 Tab 选中货轮后按回车打开终端。"></canvas>
         <canvas id="light-canvas" aria-hidden="true" hidden></canvas>
         <div class="scene-shading" aria-hidden="true"></div>
 
@@ -60,7 +60,18 @@
         <div id="scene-status" role="status" aria-live="polite">正在接入海面视图…</div>
 
         <section class="telemetry" aria-label="货轮航行状态">
-          <div class="state-line"><i aria-hidden="true"></i><span id="engine-state" aria-live="polite">状态正常</span><span class="state-separator" aria-hidden="true">/</span><span id="view-name" aria-live="polite">远海</span></div>
+          <div class="state-line"><i aria-hidden="true"></i><span id="engine-state" aria-live="polite">状态正常</span><span class="state-separator" aria-hidden="true">/</span><span id="view-name" aria-live="polite">远海</span>
+            <button id="weather-summary" type="button" aria-expanded="false" aria-controls="weather-info">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path id="weather-symbol" d="M3 12h18"/></svg>
+              <span id="weather-place">珠海</span><span id="weather-name">同步中</span>
+              <span id="weather-wind"></span><time id="weather-time"></time>
+            </button>
+          </div>
+          <div id="weather-info" hidden>
+            <div id="weather-heading"></div>
+            <dl id="weather-data"></dl>
+            <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · 近岸模型估算
+          </div>
           <div class="instrument-row">
             <div class="speed-block"><div class="instrument-label">航速 <span lang="en">SOG</span></div><div class="speed-number"><strong id="speed-value">—</strong><abbr title="节">kn</abbr></div></div>
             <div id="blog-log" class="distance-block" role="group" aria-label="博客运行时长">
@@ -80,7 +91,8 @@
             <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 5 5 5-5 5m7 0h7"/></svg>点船，认识船长</span>
           </button>
         </div>
-        <aside class="model-credit" aria-label="船模署名">
+        <aside class="model-credit" aria-label="数据与船模署名">
+          <span id="weather-credit" hidden>天气 <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" title="Open-Meteo 气象数据，已转换为场景效果">Open-Meteo</a> · </span>
           船模 <a href="https://sketchfab.com/3d-models/container-ship-aaa41cca946b4a08bc08cf692b7757be" target="_blank" rel="noopener" title="Container Ship · RM02，已减面并适配本场景">RM02</a>
           · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
         </aside>
