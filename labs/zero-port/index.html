@@ -7,14 +7,25 @@
     <title>关于我</title>
     <meta name="description" content="我是 TK，星河号的船长。跟随珠海的昼夜与天气出海，点船登上驾驶台，通过船载终端了解我的研究方向、兴趣和联系方式。" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1116'/%3E%3Cpath d='m16 3 6 22h-3L16 14l-3 11h-3zM6 27h20v2H6z' fill='%2378ff97'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-DUDljwwm.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-kCUmDn9e.css">
+    <script type="module" crossorigin src="./assets/index-53KipYD-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C5QgE9C1.css">
   </head>
   <body class="booting">
     <section id="boot" aria-label="Xinghe OS" lang="en">
       <div class="tty" aria-live="off">
         <p class="welcome">Welcome to <strong>Xinghe OS</strong>!</p>
+        <div class="xpm-boot" hidden>
+          <div class="xpm-status"><b>::</b> <strong>xpm</strong> <span></span></div>
+          <div class="xpm-groups"></div>
+        </div>
         <div class="jobs"></div>
+        <div class="boot-meter" hidden>
+          <div class="boot-progress" role="progressbar" aria-label="Boot tasks">
+            <span class="boot-track" aria-hidden="true">[<b></b><i></i>]</span>
+            <span class="boot-value"></span>
+          </div>
+          <div class="boot-detail"></div>
+        </div>
         <div id="cursor" aria-hidden="true"></div>
         <p id="trouble" lang="zh-CN">场景加载时间较长。<a href="https://tanke.asia/about/profile/">阅读船长简介</a></p>
       </div>
