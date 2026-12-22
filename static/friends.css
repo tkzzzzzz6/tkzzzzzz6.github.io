@@ -315,6 +315,33 @@
         linear-gradient(transparent 56%, var(--ink) 102%);
 }
 
+/* Keep the foil moving at night, with room for highlights over pale artwork.
+   Only the print changes; the frame, labels and blog links keep their contrast. */
+.dark-theme .friend-print {
+    --card-opacity: calc(.16 + .26 * var(--shine));
+}
+.dark-theme .friend-landscape {
+    opacity: .5;
+}
+.dark-theme .friend-scene {
+    opacity: .68;
+}
+.dark-theme .friend-portrait img {
+    filter: brightness(.86) saturate(.95) contrast(1.03);
+}
+.dark-theme .friend-varnish {
+    opacity: var(--card-opacity);
+}
+/* Override all three finishes, including the glare driven by pointer distance. */
+.dark-theme .friend-card .friend-print .card__glare {
+    mix-blend-mode: soft-light;
+    opacity: calc(.32 * var(--shine));
+}
+.dark-theme .friend-stars {
+    mix-blend-mode: screen;
+    opacity: .55;
+}
+
 /* The name, artwork title and set number stay on the stock as the image tilts. */
 .friend-title, .friend-details, .friend-edition {
     position: absolute;
