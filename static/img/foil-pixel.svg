@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 240" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#fffab4"/><stop offset="1" stop-color="#ff7550"/>
+    </linearGradient>
+    <pattern id="windows" width="10" height="16" patternUnits="userSpaceOnUse">
+      <path fill="#ff9476" d="M2 3h3v4H2zM7 10h2v4H7z"/>
+      <path fill="#fff5af" d="M7 3h2v2H7z"/>
+    </pattern>
+    <path id="town" d="M0 142h27v32h10v-49h4v-8h3v-14h2v14h4v8h5v23h10v-6h12v49h24v-14h18v29h72v-48h12v16h10v-40h5v-8h14v8h5v31h6v-57h4v-6h7V85h2v17h8v6h16v132H0Z"/>
+  </defs>
+  <path fill="url(#sun)" d="M195 76v-8h4v-7h6v-5h8v-3h14v3h8v5h6v7h4v8zM195 79h50v5h-50zM199 87h42v4h-42zM204 95h32v3h-32z"/>
+  <path fill="#ffd0aa" opacity=".85" d="M0 74h16v-5h12v-7h7v-4h12v5h9v6h22v5zm20 7h25v3H20zm189 18h16v-4h15v-7h17v-4h23v17h-71z"/>
+  <path fill="#feeeb2" d="M57 38h3v6h6v3h-6v6h-3v-6h-6v-3h6zm131 5h3v3h-3zm-161 55h4v4h-4zm63-48h3v3h-3zm148-16h3v3h-3z"/>
+  <path fill="#a63467" d="M0 116h23v22h6v-8h40v-19h25v55h89v-49h16v-11h12v18h69v108H0z"/>
+  <use href="#town" fill="#341f50"/>
+  <use href="#town" fill="url(#windows)" opacity=".56"/>
+  <path fill="#1e1335" d="M0 174h31v11h18v-12h24v23h37v17h68v-21h26v-16h15v13h24v-16h37v67H0z"/>
+</svg>

@@ -1,0 +1,337 @@
+/*
+ * Pokémon Cards CSS by Simon Goellner (simeydotme)
+ * https://github.com/simeydotme/pokemon-cards-css/tree/acb1197633e749a1fba4412231db2f6581586d00/public/css/cards
+ * SPDX-License-Identifier: GPL-3.0-only
+ * The complete license is in poke-holo.LICENSE.txt alongside this stylesheet.
+ * This source is provided without warranty.
+ *
+ * Adapted 2026-12-22 for the Hexo friends page. Only the masked shine
+ * and glare rules from rainbow-holo.css, v-full-art.css, v-max.css
+ * are included. Unused unmasked fallbacks and external images omitted.
+ * The host supplies the interaction variables, foil maps and portraits.
+ */
+
+/* rainbow-holo.css */
+
+.card[data-rarity="rare rainbow"] .card__shine {
+
+  --r-clr-1: hsl(0, 57%, 37%);
+  --r-clr-2: hsl(40, 53%, 39%);
+  --r-clr-3: hsl(90, 60%, 35%);
+  --r-clr-4: hsl(180, 60%, 35%);
+  --r-clr-5: hsl(180, 60%, 35%);
+  --r-clr-6: hsl(210, 57%, 39%);
+  --r-clr-7: hsl(280, 55%, 31%);
+
+  background-image:
+    linear-gradient(-45deg, var(--r-clr-1), var(--r-clr-5)),
+    var(--glitter),
+    linear-gradient( -30deg,
+      var(--r-clr-1), var(--r-clr-2), var(--r-clr-3), var(--r-clr-4), var(--r-clr-5), var(--r-clr-6), var(--r-clr-7),
+      var(--r-clr-1), var(--r-clr-2), var(--r-clr-3), var(--r-clr-4), var(--r-clr-5), var(--r-clr-6), var(--r-clr-7),
+      var(--r-clr-1), var(--r-clr-2), var(--r-clr-3), var(--r-clr-4), var(--r-clr-5), var(--r-clr-6), var(--r-clr-7),
+      var(--r-clr-1)
+    );
+
+  background-blend-mode: luminosity, soft-light;
+
+  background-size:
+    200% 200%,
+    var(--glittersize) var(--glittersize),
+    400% 400%;
+
+  background-position:
+    calc( 25% + (50% * var(--pointer-from-left) )) calc( 25% + (50% * var(--pointer-from-top) )),
+    center center,
+    calc( 25% + (var(--pointer-x) / 2 ) ) calc( 25% + (var(--pointer-y) / 2 ) );
+
+  filter: brightness(calc((var(--pointer-from-center)*0.25) + 0.6))  contrast(2.2) saturate(0.75);
+
+}
+
+.card[data-rarity="rare rainbow"] .card__shine:after {
+
+  content: "";
+
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+
+  background-image:
+    var(--glitter),
+    linear-gradient( -60deg,
+        var(--r-clr-1), var(--r-clr-2), var(--r-clr-3), var(--r-clr-4), var(--r-clr-5), var(--r-clr-6), var(--r-clr-7),
+        var(--r-clr-1), var(--r-clr-2), var(--r-clr-3), var(--r-clr-4), var(--r-clr-5), var(--r-clr-6), var(--r-clr-7),
+        var(--r-clr-1), var(--r-clr-2), var(--r-clr-3), var(--r-clr-4), var(--r-clr-5), var(--r-clr-6), var(--r-clr-7),
+        var(--r-clr-1)
+    );
+
+    background-blend-mode: soft-light;
+    background-size: var(--glittersize) var(--glittersize), 400% 400%;
+    background-position: center center, var(--pointer-x) var(--pointer-y);
+
+    filter: brightness(calc((var(--pointer-from-center)*0.3) + 0.55)) contrast(2) saturate(1);
+    mix-blend-mode: color-dodge;
+
+}
+
+.card[data-rarity="rare rainbow"] .card__shine:before {
+
+  content: "";
+
+  background-image: var(--foil);
+  background-size: var(--imgsize);
+  background-position: center center;
+  filter: brightness(2.5) contrast(1);
+
+  opacity: calc((var(--pointer-from-center) + 0.4 ) * 0.6 );
+  background-blend-mode: difference;
+  mix-blend-mode: darken;
+
+}
+
+/*
+
+  GLARE LAYERS
+
+*/
+
+.card[data-rarity="rare rainbow"] .card__glare {
+
+  background-image:
+    radial-gradient(
+      farthest-corner circle at var(--pointer-x) var(--pointer-y),
+      hsl(0,0%,80%),
+      hsla(187, 10%, 85%, 0.25) 30%,
+      hsl(197, 6%, 25%) 120%
+    );
+
+  filter: brightness(.9) contrast(1.75);
+  opacity: calc( var(--pointer-from-center) * 0.9 );
+  mix-blend-mode: hard-light;
+
+}
+
+/* v-full-art.css */
+
+.card[data-rarity="rare ultra"][data-supertype="pokémon"] .card__shine,
+.card[data-rarity="rare ultra"][data-supertype="pokémon"] .card__shine:after,
+.card[data-rarity="rare ultra"][data-subtypes*="supporter"] .card__shine,
+.card[data-rarity="rare ultra"][data-subtypes*="supporter"] .card__shine:after,
+.card[data-rarity="rare holo v"][data-trainer-gallery="true"] .card__shine,
+.card[data-rarity="rare holo v"][data-trainer-gallery="true"] .card__shine:after {
+
+  --space: 5%;
+  --angle: 133deg;
+  --imgsize: cover;
+
+  background-image:
+    var(--foil),
+    repeating-linear-gradient( 0deg,
+      var(--sunpillar-clr-1) calc(var(--space)*1),
+      var(--sunpillar-clr-2) calc(var(--space)*2),
+      var(--sunpillar-clr-3) calc(var(--space)*3),
+      var(--sunpillar-clr-4) calc(var(--space)*4),
+      var(--sunpillar-clr-5) calc(var(--space)*5),
+      var(--sunpillar-clr-6) calc(var(--space)*6),
+      var(--sunpillar-clr-1) calc(var(--space)*7)
+    ),
+    repeating-linear-gradient(
+      var(--angle),
+      #0e152e 0%,
+      hsl(180, 10%, 60%) 3.8%,
+      hsl(180, 29%, 66%) 4.5%,
+      hsl(180, 10%, 60%) 5.2%,
+      #0e152e 10% ,
+      #0e152e 12%
+      ),
+    radial-gradient(
+      farthest-corner circle
+      at var(--pointer-x) var(--pointer-y),
+      hsla(0, 0%, 0%, 0.1) 12%,
+      hsla(0, 0%, 0%, 0.15) 20%,
+      hsla(0, 0%, 0%, 0.25) 120%
+    );
+
+  background-position:
+    center center,
+    0% var(--background-y),
+    calc( var(--background-x) + (var(--background-y)*0.2) ) var(--background-y),
+    var(--background-x) var(--background-y);
+
+  background-blend-mode: soft-light, hue, hard-light;
+  background-size: var(--imgsize), 200% 700%, 300% 100%, 200% 100%;
+
+  filter: brightness(calc((var(--pointer-from-center)*0.4) + .4)) contrast(1.4) saturate(2.25);
+
+}
+
+.card[data-supertype="pokémon"][data-rarity="rare ultra"] .card__shine:after,
+.card[data-subtypes*="supporter"][data-rarity="rare ultra"] .card__shine:after,
+.card[data-trainer-gallery="true"][data-rarity="rare holo v"] .card__shine:after {
+
+  content: "";
+
+  background-position:
+    center center,
+    0% var(--background-y),
+    calc( (var(--background-x) + (var(--background-y)*0.2)) * -1) calc( var(--background-y) * -1),
+    var(--background-x) var(--background-y);
+
+  background-size: var(--imgsize), 200% 400%, 195% 100%, 200% 100%;
+
+  filter: brightness(calc((var(--pointer-from-center)*.4) + .8)) contrast(1.5) saturate(1.25);
+  mix-blend-mode: exclusion;
+
+}
+
+.card[data-supertype="pokémon"][data-rarity="rare ultra"] .card__shine:before,
+.card[data-subtypes*="supporter"][data-rarity="rare ultra"] .card__shine:before {
+
+  content: "";
+  -webkit-mask-image: none;
+  mask-image: none;
+
+  background-image:
+    radial-gradient( farthest-corner circle at var(--pointer-x) var(--pointer-y),
+      hsl(0, 0%, 100%) 0%,
+      hsla(0, 0%, 0%, 0) 40%
+    );
+  background-position: center;
+  background-size: cover;
+  mix-blend-mode: overlay;
+
+  opacity: 0.75;
+  z-index: 1;
+
+}
+
+/*
+
+  GLARE LAYERS
+
+*/
+
+.card[data-supertype="pokémon"][data-rarity="rare ultra"] .card__glare,
+.card[data-subtypes*="supporter"][data-rarity="rare ultra"] .card__glare {
+
+  background-image:
+    radial-gradient(
+      farthest-corner circle at var(--pointer-x) var(--pointer-y),
+      hsl(0, 0%, 75%) 5%,
+      hsl(200, 5%, 35%) 60%,
+      hsl(320, 40%, 10%) 150%
+    );
+
+  background-size: 120% 150%;
+  background-position: center center;
+
+  mix-blend-mode: hard-light;
+  filter: brightness(1) contrast(1.2) saturate(1);
+
+  opacity: calc(var(--card-opacity) * .75 );
+
+}
+
+/* v-max.css */
+
+.card[data-rarity="rare holo vmax"] .card__shine {
+
+  --space: 6%;
+  --angle: 133deg;
+  --imgsize: cover;
+
+  background-image:
+    var(--foil),
+    repeating-linear-gradient( -33deg,
+      hsl(2, 70%, 47%) calc(var(--space)*1),
+      hsl(228, 60%, 64%) calc(var(--space)*2),
+      hsl(176, 55%, 39%) calc(var(--space)*3),
+      hsl(123, 68%, 35%) calc(var(--space)*4),
+      hsl(283, 75%, 57%) calc(var(--space)*5),
+      hsl(2, 70%, 47%) calc(var(--space)*6)
+    ),
+    repeating-linear-gradient(
+      var(--angle),
+      hsla(227, 53%, 12%, 0.5) 0%,
+      hsl(180, 10%, 50%) 2.5%,
+      hsl(83, 50%, 35%) 5%,
+      hsl(180, 10%, 50%) 7.5%,
+      hsla(227, 53%, 12%, 0.5) 10% ,
+      hsla(227, 53%, 12%, 0.5) 15%
+      ),
+    radial-gradient(
+      farthest-corner circle
+      at var(--pointer-x) var(--pointer-y),
+      hsla(189, 76%, 77%, 0.6) 0%,
+      hsla(147, 59%, 77%, 0.6) 25%,
+      hsla(271, 55%, 69%, 0.6) 50%,
+      hsla(355, 56%, 72%, 0.6) 75%
+    );
+
+  background-blend-mode: difference, luminosity, soft-light;
+  background-size: var(--imgsize), 1100% 1100%, 600% 600%, 200% 200%;
+  background-position:
+    center,
+    var(--background-x) var(--background-y),
+    var(--background-x) var(--background-y),
+    var(--background-x) var(--background-y);
+
+  filter: brightness(calc((var(--pointer-from-center) * .4) + .4)) contrast(2) saturate(1);
+
+}
+
+.card[data-rarity="rare holo vmax"] .card__shine:after {
+
+  content: "";
+
+  background-image: repeating-linear-gradient( 0deg,
+    var(--sunpillar-clr-1) calc(var(--space)*1),
+    var(--sunpillar-clr-2) calc(var(--space)*2),
+    var(--sunpillar-clr-3) calc(var(--space)*3),
+    var(--sunpillar-clr-4) calc(var(--space)*4),
+    var(--sunpillar-clr-5) calc(var(--space)*5),
+    var(--sunpillar-clr-6) calc(var(--space)*6),
+    var(--sunpillar-clr-1) calc(var(--space)*7)
+  ),
+  repeating-linear-gradient(
+    var(--angle),
+    #0e152e 0%,
+    hsl(180, 10%, 60%) 3.8%,
+    hsl(180, 29%, 66%) 4.5%,
+    hsl(180, 10%, 60%) 5.2%,
+    #0e152e 10% ,
+    #0e152e 12%
+  );
+
+  background-blend-mode: hue, hard-light;
+  background-size: 200% 700%, 300% 100%, 200% 100%;
+  background-position: 0% var(--background-y), var(--background-x) var(--background-y), var(--background-x) var(--background-y);
+
+  mix-blend-mode: lighten;
+  opacity: calc( (0.3 * var(--card-opacity)) + var(--card-opacity) * var(--pointer-from-center) * 0.5 );
+  filter: saturate(1.5);
+
+}
+
+/*
+
+  GLARE LAYERS
+
+*/
+
+.card[data-rarity="rare holo vmax"] .card__glare {
+
+  mix-blend-mode: hard-light;
+  filter: brightness(1) contrast(1);
+
+  background-image:
+    radial-gradient(
+      farthest-corner circle at
+      var(--pointer-x) var(--pointer-y),
+      hsla(0, 0%, 100%, 0.75) 0%,
+      hsl(0, 0%, 0%) 120%
+    );
+
+    opacity: calc( (0.2 * var(--card-opacity)) + var(--card-opacity) * var(--pointer-from-center) * 0.8 );
+
+}

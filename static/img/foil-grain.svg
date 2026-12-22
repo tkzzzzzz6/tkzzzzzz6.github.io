@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144">
+  <filter id="flakes" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" stitchTiles="stitch" seed="28"/>
+    <feColorMatrix values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1"/>
+    <feComponentTransfer>
+      <feFuncR type="linear" slope="2.55" intercept="-.78"/>
+      <feFuncG type="linear" slope="2.55" intercept="-.78"/>
+      <feFuncB type="linear" slope="2.55" intercept="-.78"/>
+    </feComponentTransfer>
+  </filter>
+  <rect width="144" height="144" filter="url(#flakes)"/>
+</svg>

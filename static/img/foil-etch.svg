@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="360" viewBox="0 0 240 360">
+  <defs>
+    <pattern id="lines" width="84" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-29)">
+      <rect width="84" height="16" fill="#696969"/>
+      <path id="line" d="M0 8C14-1 28-1 42 8S70 17 84 8" stroke="#e2e2e2" fill="none" stroke-width="1.2"/>
+      <use href="#line" y="-3"/><use href="#line" y="-6"/><use href="#line" y="-9"/>
+      <use href="#line" y="-12"/><use href="#line" y="4"/><use href="#line" y="8"/><use href="#line" y="12"/>
+    </pattern>
+    <pattern id="ring" width="112" height="112" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#292929" stroke-width=".85">
+        <circle cx="56" cy="56" r="10"/><circle cx="56" cy="56" r="15"/>
+        <circle cx="56" cy="56" r="20"/><circle cx="56" cy="56" r="25"/>
+        <circle cx="56" cy="56" r="30"/><circle cx="56" cy="56" r="35"/>
+        <circle cx="56" cy="56" r="40"/><circle cx="56" cy="56" r="45"/>
+        <circle cx="56" cy="56" r="50"/><circle cx="56" cy="56" r="55"/>
+      </g>
+    </pattern>
+  </defs>
+  <path fill="url(#lines)" d="M0 0h240v360H0z"/>
+  <path fill="url(#ring)" d="M0 0h240v360H0z"/>
+</svg>

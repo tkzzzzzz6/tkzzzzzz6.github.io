@@ -1,0 +1,626 @@
+/* The card stays still for hit testing. Tilt, turn and print have separate axes. */
+.friends-list {
+    margin: 1.8em 0 3em;
+}
+.friends-grid {
+    display: grid;
+    gap: clamp(16px, 2vw, 24px);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+}
+.friend-card {
+    --fx: 0;
+    --fy: 0;
+    --glow: #a5e8ff;
+    --aura: #1665a4;
+    --ink: #0d1432;
+    --rim: 6.4%;
+    --shine: 0;
+    --pointer-from-center: 0;
+    --border-foil: linear-gradient(122deg, #abfaff 6%, #e8d1ff 15%, #f8b7db 23%, #fff1b4 29%,
+        #a4f9db 37%, #74d8ff 46%, #b5afff 52%, #f5b8ff 58%, #ffe1ad 67%, #adfee8 75%, #98ddff 85%, #efccff);
+    --spectrum: repeating-linear-gradient(119deg, #ff73bf 0%, #ff9971 6%, #fff598 11%, #6bffbd 16%,
+        #65dcff 21%, #9491ff 26%, #ee90ff 31%, #ff73bf 36%);
+    position: relative;
+    aspect-ratio: 5 / 7.4;
+    width: 100%;
+    max-width: 330px;
+    margin: auto;
+    perspective: 850px;
+    container-type: inline-size;
+    touch-action: pan-y pinch-zoom;
+    -webkit-tap-highlight-color: transparent;
+}
+.friend-card[data-art="pixel"] {
+    --glow: #ffdc99;
+    --aura: #d55558;
+    --ink: #291334;
+}
+.friend-card[data-art="orbit"] {
+    --glow: #beeeff;
+    --aura: #3b57bd;
+    --ink: #100e32;
+}
+.friend-card[data-art="tide"] {
+    --glow: #a6ffe7;
+    --aura: #008e91;
+    --ink: #051f36;
+}
+.friend-tilt, .friend-turn {
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+.friend-tilt {
+    transform: rotateX(calc(var(--fy) * -16deg)) rotateY(calc(var(--fx) * 18deg))
+        scale(calc(1 + var(--shine) * .047));
+}
+.friend-turn {
+    transform: rotateY(0deg);
+    transition: transform .64s cubic-bezier(.22,.67,.22,1);
+}
+.friend-card.is-flipped .friend-turn {
+    transform: rotateY(180deg);
+}
+.friend-face {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--rim) / 4.32%;
+    background: var(--border-foil) calc(50% + var(--fx) * 48%) calc(50% + var(--fy) * 45%) / 220% 210%;
+    color: white;
+    box-shadow: inset 0 0 0 1px #13285f40, inset 0 2px 2px #fffd, inset 0 -2px 2px #44336266,
+        calc(var(--fx) * -8px) calc(9px - var(--fy) * 6px) 24px -6px #10204545, 0 3px 6px #11204224;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+    isolation: isolate;
+    user-select: none;
+}
+.friend-face::before, .friend-print {
+    position: absolute;
+    inset: 1.55% 2.3%;
+    border-radius: 4.4% / 3%;
+    overflow: hidden;
+    background: var(--ink);
+}
+.friend-face::before {
+    content: "";
+    box-shadow: 0 0 0 1px #21224466;
+}
+.friend-front {
+    transform: rotateY(0deg);
+}
+.friend-front::after, .friend-back::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 3.1% 4.6%;
+    border: 1px solid #e2fbff70;
+    border-radius: 3.3% / 2.2%;
+}
+
+/* The card is a small perspective window. Moving the vanishing point shifts
+   the etched stock, the print and the specular surface by different amounts. */
+.friend-print {
+    --pointer-x: calc(50% + var(--fx) * 50%);
+    --pointer-y: calc(50% + var(--fy) * 50%);
+    --pointer-from-left: calc(.5 + var(--fx) / 2);
+    --pointer-from-top: calc(.5 + var(--fy) / 2);
+    --background-x: calc(50% + var(--fx) * 13%);
+    --background-y: calc(50% + var(--fy) * 17%);
+    --card-opacity: calc(.55 + .45 * var(--shine));
+    /* Relative URLs resolve at the point of use. Keep the two stylesheets together. */
+    --glitter: url(img/foil-grain.svg);
+    --glittersize: 28%;
+    --foil: url(img/foil-etch.svg);
+    --texture: var(--foil) center / cover;
+    --refraction: 42%;
+    --reflection: 45%;
+    --imgsize: cover;
+    --sunpillar-clr-1: #ff7772;
+    --sunpillar-clr-2: #ffed61;
+    --sunpillar-clr-3: #aaff61;
+    --sunpillar-clr-4: #85fff7;
+    --sunpillar-clr-5: #7c97ff;
+    --sunpillar-clr-6: #e675ff;
+    --portrait-width: 66%;
+    --portrait-left: 17%;
+    --portrait-top: 16%;
+    --face-x: 50%;
+    --face-y: 40%;
+    perspective: 245cqw;
+    perspective-origin: calc(50% - var(--fx) * 46%) calc(46% - var(--fy) * 28%);
+}
+.friend-print > * {
+    position: absolute;
+    pointer-events: none;
+}
+.friend-landscape {
+    inset: -15%;
+    transform: translateZ(-36cqw);
+    background:
+        radial-gradient(ellipse 52% 46% at 30% 38%, var(--glow), transparent 78%),
+        linear-gradient(155deg, var(--ink), var(--aura) 46%, var(--ink) 80%);
+}
+.friend-landscape::before, .friend-landscape::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+.friend-landscape::before {
+    background: repeating-conic-gradient(from -12deg at 47% 42%, #ecffff4f 0deg, transparent 1.2deg 5deg,
+        #c5f6ff2e 6deg, transparent 10deg);
+}
+.friend-landscape::after {
+    inset: 3% auto auto -11%;
+    width: 124%;
+    aspect-ratio: 1;
+    background: var(--spectrum) var(--background-x) var(--background-y) / 185% 160%;
+    mask: url(img/foil-orbit.svg) center / contain no-repeat;
+    transform: rotate(calc(var(--fx) * 10deg));
+}
+[data-art="pixel"] .friend-landscape::before {
+    background:
+        linear-gradient(90deg, #ffc18360 1px, transparent 1px) center / 16px 16px,
+        linear-gradient(#ffda9160 1px, transparent 1px) center / 16px 16px,
+        linear-gradient(135deg, transparent 30%, #ff954c 56%, #fe4493 70%, transparent 87%);
+}
+[data-art="tide"] .friend-landscape::before {
+    background:
+        repeating-radial-gradient(ellipse at 5% 65%, transparent 0 6px, #8bfff0a8 6.4px, transparent 7px),
+        linear-gradient(150deg, transparent 50%, #2cb6bc 62%, #066499 76%);
+}
+.friend-scene {
+    inset: 8% -8% 26%;
+    transform: translateZ(-12cqw);
+    mask-image: linear-gradient(#000 67%, transparent 97%);
+    background: var(--scene, none) center / 100% 100% no-repeat;
+}
+.friend-portrait {
+    width: var(--portrait-width);
+    left: var(--portrait-left);
+    top: var(--portrait-top);
+    aspect-ratio: 1;
+    transform: translateZ(14cqw);
+    mask-image: linear-gradient(transparent, #000 12% 83%, transparent 100%);
+    filter: drop-shadow(calc(var(--fx) * -4cqw) calc((1 - var(--fy)) * 3cqw) 4cqw #07112b8a);
+}
+.friend-portrait img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+    filter: saturate(.95) contrast(1.03);
+}
+[data-art="pixel"] .friend-print {
+    --texture: repeating-conic-gradient(#a3a3a3 0 25%, #757575 0 50%) center / 7px 7px;
+    --refraction: 33%;
+    --reflection: 66%;
+    --scene: url(img/foil-pixel.svg);
+    --portrait-width: 62%;
+    --portrait-left: 19%;
+    --portrait-top: 19%;
+    --face-y: 43%;
+}
+[data-art="orbit"] .friend-print {
+    --scene: url(img/foil-orbit-scene.svg);
+    --portrait-width: 73%;
+    --portrait-left: 13%;
+    --portrait-top: 14%;
+    --face-x: 53%;
+}
+[data-art="tide"] .friend-print {
+    --texture: repeating-radial-gradient(ellipse 118% 83% at -10% 115%, #888 0, #444 1px, #ccc 1.5px, #888 2.4px);
+    --refraction: 61%;
+    --reflection: 35%;
+    --scene: url(img/foil-tide.svg);
+    --portrait-width: 74%;
+    --portrait-left: 16%;
+    --portrait-top: 13.5%;
+    --face-x: 49%;
+    --face-y: 41%;
+}
+/* Only these three portraits use a hand-traced silhouette. */
+[data-art="pixel"] .friend-portrait img {
+    image-rendering: pixelated;
+    clip-path: polygon(0 46%,0 34%,5.3% 34%,5.3% 29.6%,7.6% 29.6%,7.6% 24.6%,10.2% 24.6%,10.2% 20%,
+        12% 20%,12% 17%,15% 17%,15% 0,60% 0,60% 4%,68% 4%,68% 7%,73% 7%,73% 10%,
+        79% 10%,79% 14%,83% 14%,83% 20%,88% 20%,88% 27%,93% 27%,93% 33%,96% 33%,96% 39%,
+        98% 39%,98% 57%,96% 57%,96% 65%,93% 65%,93% 71%,91% 71%,91% 75%,86% 75%,86% 79%,82% 79%,
+        82% 84%,77% 84%,77% 88%,72% 88%,72% 93%,66% 93%,66% 96%,60% 96%,60% 100%,46% 100%,46% 97%,43% 97%,
+        43% 94%,41% 94%,41% 92%,39% 92%,39% 89%,36% 89%,36% 87%,34% 87%,
+        34% 84%,32% 84%,32% 82%,29% 82%,29% 80%,27% 80%,27% 75%,25% 75%,25% 76%,
+        23% 76%,23% 74%,20% 74%,20% 72%,18% 72%,18% 68%,16% 68%,16% 66%,14% 66%,14% 70%,12% 70%,
+        12% 68%,10% 68%,10% 65%,7% 65%,7% 67%,4% 67%,4% 65%,5% 65%,5% 60%,7% 60%,7% 46%);
+}
+[data-art="orbit"] .friend-portrait img {
+    clip-path: polygon(40% 0,89% 0,93% 11%,90% 9%,92% 16%,90% 14%,92% 21%,87% 17%,89% 23%,86% 21%,87% 33%,84% 30%,
+        83% 39%,80% 46%,78% 54%,78% 61%,75% 66%,68% 73%,63% 78%,63% 87%,74% 91%,100% 96%,100% 100%,12% 100%,22% 96%,29% 94%,36% 90%,
+        36% 81%,33% 72%,31% 67%,30% 71%,28% 67%,24% 65%,20% 62%,16% 54%,14% 49%,
+        15% 56%,11% 42%,11% 30%,8% 38%,9% 27%,12% 18%,16% 12%,20% 7%,14% 9%,21% 4%,27% 1%);
+}
+[data-art="tide"] .friend-portrait img {
+    clip-path: polygon(16% 17%,18% 15%,22% 16%,35% 28%,57% 26%,69% 14%,72% 13%,73% 17%,
+        72% 40%,76% 51%,85% 52%,100% 20%,100% 37%,90% 56%,92% 59%,91% 61%,88% 60%,86% 66%,
+        100% 70%,100% 100%,24% 100%,20% 96%,29% 84%,25% 80%,19% 67%,16% 51%,19% 43%);
+}
+
+/* Inputs and masking for the three local Pokémon Cards CSS finishes.
+   The two optical layers stay in card space even when the portrait moves. */
+.friend-print .card__shine, .friend-print .card__glare {
+    inset: 0;
+    mask-image: radial-gradient(ellipse 34% 29% at calc(var(--face-x) + var(--fx) * 2.8%)
+        calc(var(--face-y) + var(--fy) * 1.7%), #0003 18%, #0005 45%, #000 90%);
+}
+.friend-print .card__shine {
+    display: grid;
+    mix-blend-mode: color-dodge;
+    opacity: var(--card-opacity);
+}
+.friend-print .card__shine::before, .friend-print .card__shine::after {
+    grid-area: 1 / 1;
+}
+.friend-print .card__shine::after {
+    --sunpillar-clr-1: #e675ff;
+    --sunpillar-clr-2: #ff7772;
+    --sunpillar-clr-3: #ffed61;
+    --sunpillar-clr-4: #aaff61;
+    --sunpillar-clr-5: #85fff7;
+    --sunpillar-clr-6: #7c97ff;
+}
+/* Fine facets are fixed to the paper. The reflected spectrum sweeps
+   across them in the opposite direction to the broad bands underneath. */
+.friend-varnish {
+    inset: 0;
+    background:
+        repeating-linear-gradient(128deg, #7d7d7d 0px, #aaaaaa 1px, #bbb 1.4px, #777 2.6px),
+        var(--texture),
+        var(--spectrum) calc(var(--refraction) - var(--fx) * 27%) calc(var(--reflection) + var(--fy) * 28%) / 190% 175%;
+    background-blend-mode: soft-light, soft-light, normal;
+    mix-blend-mode: hard-light;
+    mask-image: radial-gradient(ellipse 42% 34% at var(--face-x) var(--face-y),
+        transparent 12%, #0003 43%, #000b 79%, #000);
+    opacity: calc(.4 + var(--shine) * .28);
+}
+.friend-varnish::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        var(--glitter) center / 104px 104px,
+        radial-gradient(ellipse at var(--pointer-x) var(--pointer-y), #ddd, #929292 36%, #4a4a4a 78%);
+    background-blend-mode: multiply;
+    mix-blend-mode: screen;
+    filter: brightness(.85) contrast(13);
+    opacity: calc(.4 + var(--shine) * .4);
+}
+.friend-stars {
+    inset: -6%;
+    transform: translateZ(24cqw);
+    background:
+        radial-gradient(ellipse at var(--pointer-x) var(--pointer-y), #fff, transparent 58%),
+        var(--spectrum) var(--pointer-y) var(--pointer-x) / 220% 190%;
+    mask: url(img/foil-sparks.svg) center / 66% auto repeat,
+        radial-gradient(ellipse 30% 25% at var(--face-x) var(--face-y), transparent 49%, #000 100%);
+    mask-composite: intersect;
+    mix-blend-mode: plus-lighter;
+    opacity: calc(.85 + var(--shine) * .15);
+}
+.friend-print::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, var(--ink), #070c258f 11%, transparent 19% 51%,
+        var(--ink) 68%, transparent 114%),
+        linear-gradient(transparent 56%, var(--ink) 102%);
+}
+
+/* The name, artwork title and set number stay on the stock as the image tilts. */
+.friend-title, .friend-details, .friend-edition {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    text-shadow: 0 1px 4px #080920aa;
+}
+.friend-title, .friend-artwork, .friend-host, .friend-edition {
+    display: flex;
+    align-items: center;
+    gap: 3cqw;
+}
+.friend-title {
+    top: 5%;
+    height: 9%;
+}
+.friend-ribbon, .friend-edition b {
+    color: var(--ink);
+    text-shadow: 0 1px #fffd;
+    background: linear-gradient(170deg, white 5%, var(--glow) 48%, #fff9 51%, var(--glow) 92%);
+    box-shadow: inset 0 0 0 1px #fffb, 0 1px 3px #05081a9c;
+    border-radius: 1.6cqw .8cqw;
+    transform: skewX(-12deg);
+    padding: 1.2cqw 2.2cqw;
+    font: 900 3.85cqw/1 Arial, sans-serif;
+    letter-spacing: .025em;
+    white-space: nowrap;
+}
+.friend-front .friend-name {
+    margin: 0;
+    color: white;
+    font-size: 8cqw;
+    line-height: 1.3;
+    font-weight: 700;
+    text-shadow: 0 1px 2px #020313, 0 2px 7px #080920aa;
+}
+.friend-front .friend-name, .friend-artwork strong, .friend-host span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.friend-front .friend-name::before {
+    content: none;
+}
+.friend-emblem {
+    display: grid;
+    place-items: center;
+    margin-left: auto;
+    flex: none;
+    width: 10.6cqw;
+    aspect-ratio: 1;
+    color: var(--ink);
+    border-radius: 50%;
+    border: 1px solid #fff;
+    background: radial-gradient(circle at calc(35% + var(--fx) * 22%) calc(30% + var(--fy) * 22%),
+        white 4%, var(--glow) 46%, var(--aura) 88%);
+    box-shadow: 0 0 0 1px #10102b, inset 0 0 0 1px #fffb, 0 2px 6px #03092270;
+}
+.friend-emblem svg {
+    width: 74%;
+    filter: drop-shadow(0 1px #fffb);
+}
+.friend-details {
+    top: 69.5%;
+    height: 16%;
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+}
+.friend-artwork .friend-ribbon {
+    font-size: 4.7cqw;
+    letter-spacing: .1em;
+}
+.friend-artwork strong {
+    font-size: 6cqw;
+    line-height: 1.2;
+}
+.friend-artwork svg {
+    flex: none;
+    width: 11.5cqw;
+    color: var(--glow);
+    margin-left: auto;
+}
+/* Only the link sits above the full-card flip button. */
+.friend-front .friend-host {
+    position: relative;
+    z-index: 2;
+    justify-self: start;
+    max-width: calc(100% + 4cqw);
+    min-width: 0;
+    box-sizing: border-box;
+    margin-left: -2cqw;
+    padding: 0 3cqw 0 2cqw;
+    cursor: pointer;
+    gap: 2cqw;
+    border: 0;
+    border-radius: 2cqw;
+    color: var(--glow);
+    font: 500 max(11px, 4.9cqw)/1.25 ui-monospace, Consolas, monospace;
+    text-decoration: none;
+    transition: color .18s, background-color .18s, box-shadow .18s;
+}
+.friend-host span {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 56%, transparent);
+    text-underline-offset: .22em;
+    text-decoration-thickness: 1px;
+}
+.friend-host svg {
+    flex: none;
+    width: 5cqw;
+}
+.friend-host svg:last-child {
+    transition: transform .18s ease-out;
+}
+.friend-front .friend-host:is(:hover,:focus-visible) {
+    color: white;
+    background-color: color-mix(in srgb, var(--glow) 17%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--glow) 48%, transparent);
+}
+.friend-host:is(:hover,:focus-visible) span {
+    text-decoration-color: var(--glow);
+}
+@media (prefers-reduced-motion: no-preference) {
+    .friend-host:is(:hover,:focus-visible) svg:last-child {
+        transform: translate(15%, -15%);
+    }
+}
+.friend-host:focus-visible {
+    outline: 2px solid var(--glow);
+    outline-offset: 2px;
+}
+.friend-edition {
+    top: 86.5%;
+    height: 9%;
+    border-top: 1px solid #c5edff55;
+    font: 600 4.5cqw/1 ui-monospace, Consolas, monospace;
+    gap: 2.5cqw;
+    letter-spacing: .04em;
+}
+.friend-edition b {
+    padding: .7cqw 1.6cqw;
+    font-size: 4cqw;
+}
+.friend-print::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    bottom: 32%;
+    left: 7%;
+    width: 86%;
+    height: 2.6%;
+    background: var(--border-foil) calc(50% + var(--fx) * 47%) 50% / 230% auto;
+    clip-path: polygon(0 48%, 43% 42%, 46% 20%, 47% 42%, 48% 42%, 50% 0,
+        52% 42%, 53% 42%, 54% 20%, 57% 42%, 100% 48%, 100% 54%, 57% 58%, 54% 80%,
+        53% 58%, 52% 58%, 50% 100%, 48% 58%, 47% 58%, 46% 80%, 43% 58%, 0 54%);
+}
+.friend-flip {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: inherit;
+    cursor: pointer;
+    z-index: 1;
+    color: inherit;
+}
+.friend-flip span {
+    position: absolute;
+    right: 9%;
+    bottom: 4.5%;
+    height: 9%;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: clamp(12px, 4.9cqw, 15px);
+    font-weight: 400;
+    color: var(--glow);
+}
+.friend-flip span::after {
+    content: "";
+    width: 1.35em;
+    height: 1.35em;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 9V5a1 1 0 011-1h8a1 1 0 011 1v4M7 17v2a1 1 0 001 1h8a1 1 0 001-1v-2M3 10C-1 16 24 16 21 10M4 7l-1 3.8 4-.1'/%3E%3C/svg%3E") center/contain;
+}
+.friend-card:has(.friend-flip:focus-visible) {
+    outline: 3px solid var(--blue);
+    outline-offset: 5px;
+    border-radius: var(--rim) / 4.32%;
+}
+.friend-flip:hover span { color: white }
+
+/* The front link works before the interaction script loads, or without it. */
+.friend-card:not(.is-ready) :is(.friend-back,.friend-flip) {
+    display: none;
+}
+.is-ready .friend-back {
+    transform: rotateY(180deg);
+}
+.friend-back::before {
+    background:
+        linear-gradient(0deg, var(--ink), transparent 62%),
+        url(img/foil-sparks.svg) 0 0 / 73% auto,
+        radial-gradient(circle at 50% 20%, var(--aura), var(--ink) 68%);
+    background-blend-mode: normal, soft-light, normal;
+}
+.friend-back::after {
+    background: var(--spectrum) calc(50% + var(--fx) * 41%) calc(50% - var(--fy) * 46%) / 225% 180%;
+    mix-blend-mode: soft-light;
+    mask-image: radial-gradient(ellipse at center, transparent 47%, #0008);
+}
+.friend-back .friend-flip span {
+    right: 0;
+    left: 0;
+    bottom: 8%;
+    justify-content: center;
+}
+.friend-meta {
+    position: absolute;
+    inset: 10% 8% 20%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+.friend-avatar {
+    display: block;
+    flex: none;
+    width: 31%;
+    aspect-ratio: 1;
+    border: 2px solid var(--glow);
+    border-radius: 50%;
+}
+.friend-avatar img {
+    display: block;
+    border-radius: 50%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: none;
+}
+.no-avatar img {
+    display: none;
+}
+.friend-card.no-avatar .friend-portrait {
+    width: 46%;
+    left: 27%;
+    top: 22%;
+    mask: none;
+    font-size: 20cqw;
+}
+.no-avatar .friend-avatar {
+    font-size: 10cqw;
+}
+.no-avatar [data-initial]::before {
+    content: attr(data-initial);
+    display: grid;
+    height: 100%;
+    place-items: center;
+    border-radius: 50%;
+    font-weight: 600;
+    color: var(--glow);
+    background: linear-gradient(140deg, var(--aura), var(--ink));
+}
+.friend-meta strong {
+    display: block;
+    margin: 4% 0;
+    line-height: 1.3;
+    font-size: clamp(17px, 7.6cqw, 24px);
+}
+.friend-bond {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: .8em;
+    margin: 8% 0 4%;
+    color: var(--glow);
+    font-size: max(11px, 4.8cqw);
+    letter-spacing: .18em;
+    font-weight: 600;
+}
+.friend-bond::before, .friend-bond::after {
+    content: "";
+    width: 22%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, currentColor);
+}
+.friend-bond::after {
+    transform: scaleX(-1);
+}
+.friend-meta p {
+    font-size: clamp(13px, 5.55cqw, 17px);
+    line-height: 1.8;
+    font-weight: 400;
+}
+@media (max-width: 505px) {
+    .friends-grid { grid-template-columns: 1fr; gap: 28px }
+    .friend-card { max-width: min(82vw, 310px) }
+}
+@media (prefers-reduced-motion: reduce) {
+    .friend-card { --fx: 0 !important; --fy: 0 !important }
+    .friend-turn { transition: none }
+}
